@@ -1,0 +1,59 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+.vercel
+.env*
+
+# local bulk-upload PDFs (never commit or bundle)
+data pdf/
+
+# graphify knowledge-graph output (local only)
+graphify-out/
+
+# PDF.js assets copied from node_modules by scripts/copy-pdfjs-assets.mjs
+/public/pdf.worker.min.mjs
+/public/pdfjs/
+
+# Keep the placeholder template tracked (must come after the .env* rules above)
+!.env.example
+
+# Local logs
+*.log

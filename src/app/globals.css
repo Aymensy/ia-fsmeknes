@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg-paper-rgb: 248 249 251;
+  --bg-surface-rgb: 255 255 255;
+  --blueprint-cobalt-rgb: 27 77 255;
+  --blueprint-hover-rgb: 20 57 204;
+  --blueprint-tint-rgb: 238 242 255;
+  --blueprint-fill-rgb: 157 180 255;
+  --blueprint-soft-rgb: 143 168 255;
+  --ink-primary-rgb: 17 24 39;
+  --ink-secondary-rgb: 71 85 105;
+  --ink-meta-rgb: 123 135 153;
+  --grid-line-rgb: 221 227 238;
+
+  --bg-paper: #F8F9FB;
+  --bg-surface: #FFFFFF;
+  --blueprint-cobalt: #1B4DFF;
+  --blueprint-hover: #1439CC;
+  --blueprint-tint: #EEF2FF;
+  --blueprint-fill: #9DB4FF;
+  --ink-primary: #111827;
+  --ink-secondary: #475569;
+  --ink-meta: #7B8799;
+  --grid-line: #DDE3EE;
+  --pdf-viewport-bg: #E9EDF5;
+
+  --dither-dot-a: #BAC4D4;
+  --dither-dot-b: #D5DCE8;
+  --blueprint-grid-line: rgba(221, 227, 238, 0.55);
+  --blueprint-dot-color: rgba(123, 135, 153, 0.28);
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(27, 77, 255, 0.24);
+  --glass-shadow: rgba(27, 77, 255, 0.22);
+  --card-shadow: rgba(17, 24, 39, 0.04);
+  --scrollbar-track: #F1F4F9;
+  --scrollbar-thumb: #C5D0E6;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-paper-rgb: 11 17 32;
+  --bg-surface-rgb: 17 24 39;
+  --blueprint-cobalt-rgb: 76 123 255;
+  --blueprint-hover-rgb: 59 104 235;
+  --blueprint-tint-rgb: 23 37 84;
+  --blueprint-fill-rgb: 59 95 204;
+  --blueprint-soft-rgb: 91 133 255;
+  --ink-primary-rgb: 241 245 249;
+  --ink-secondary-rgb: 203 213 225;
+  --ink-meta-rgb: 148 163 184;
+  --grid-line-rgb: 30 41 59;
+
+  --bg-paper: #0B1120;
+  --bg-surface: #111827;
+  --blueprint-cobalt: #4C7BFF;
+  --blueprint-hover: #3B68EB;
+  --blueprint-tint: #172554;
+  --blueprint-fill: #3B5FCC;
+  --ink-primary: #F1F5F9;
+  --ink-secondary: #CBD5E1;
+  --ink-meta: #94A3B8;
+  --grid-line: #1E293B;
+  --pdf-viewport-bg: #0F172A;
+
+  --dither-dot-a: #334155;
+  --dither-dot-b: #1E293B;
+  --blueprint-grid-line: rgba(51, 65, 85, 0.45);
+  --blueprint-dot-color: rgba(148, 163, 184, 0.22);
+  --glass-bg: rgba(17, 24, 39, 0.92);
+  --glass-border: rgba(76, 123, 255, 0.34);
+  --glass-shadow: rgba(2, 6, 23, 0.65);
+  --card-shadow: rgba(0, 0, 0, 0.35);
+  --scrollbar-track: #0F172A;
+  --scrollbar-thumb: #334155;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    font-family: var(--font-serif), Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--blueprint-cobalt);
+    color: #FFFFFF;
+  }
+
+  html,
+  body {
+    overscroll-behavior-y: contain;
+  }
+
+  html,
+  body,
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Signature dithered/stippled 8-bit grey separator bar from Making Software reference */
+.dither-divider {
+  height: 10px;
+  width: 100%;
+  background-image: radial-gradient(var(--dither-dot-a) 1.15px, transparent 1.15px),
+    radial-gradient(var(--dither-dot-b) 1.15px, transparent 1.15px);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+  opacity: 0.9;
+}
+
+/* Crisp 20px millimeter blueprint grid */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--blueprint-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle drafting dot matrix */
+.blueprint-dots {
+  background-image: radial-gradient(var(--blueprint-dot-color) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Frosted blueprint glassmorphism surface */
+.glass-blueprint {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 24px 64px -16px var(--glass-shadow);
+}
+
+/* Vertical figure/module margin tag (e.g. FIG_001, MOD_01) */
+.vertical-tag {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Editorial drop cap matching Making Software body prose */
+.editorial-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 2.95rem;
+  line-height: 0.85;
+  font-weight: 500;
+  color: var(--ink-primary);
+  padding-right: 0.45rem;
+  padding-top: 0.18rem;
+}
+
+/* Custom sleek blueprint scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blueprint-cobalt);
+}
+
+/* ---- Offline onboarding tour (spotlight + animated arrow) ---- */
+@keyframes offline-tour-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--blueprint-cobalt-rgb) / 0.55); }
+  50% { box-shadow: 0 0 0 8px rgb(var(--blueprint-cobalt-rgb) / 0); }
+}
+@keyframes offline-tour-dash {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes offline-tour-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.offline-tour-ring { animation: offline-tour-pulse 1.6s ease-in-out infinite; }
+.offline-tour-arrow { animation: offline-tour-dash 0.9s linear infinite; }
+.offline-tour-card { animation: offline-tour-in 0.22s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .offline-tour-ring, .offline-tour-arrow, .offline-tour-card { animation: none; }
+}
